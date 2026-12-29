@@ -1,0 +1,45 @@
+.calendar-view { overflow:hidden; }
+.calendar-toolbar { height:58px; display:flex; align-items:center; justify-content:space-between; padding:0 16px; border-bottom:1px solid var(--border); }
+.calendar-toolbar h2 { margin:0; font-family:var(--font-heading); font-size:18px; }
+.calendar-controls { display:flex; align-items:center; gap:6px; }
+.calendar-weekdays { display:grid; grid-template-columns:repeat(7,1fr); border-bottom:1px solid var(--border); }
+.calendar-weekdays span { padding:8px; color:var(--secondary-text); font-size:9px; font-weight:800; text-align:center; text-transform:uppercase; }
+.calendar-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); }
+.calendar-day { min-width:0;min-height:96px;padding:6px;color:var(--text);background:var(--card);border:0;border-right:1px solid var(--border);border-bottom:1px solid var(--border);text-align:left;vertical-align:top;transition:background var(--transition),box-shadow var(--transition); }
+.calendar-day:nth-child(7n) { border-right:0; }
+.calendar-day:hover { background:var(--hover); }
+.calendar-day.selected { box-shadow:inset 0 0 0 2px var(--primary); }
+.calendar-day.outside { color:var(--secondary-text); background:color-mix(in srgb,var(--card) 72%,var(--background)); opacity:.62; }
+.calendar-day.today .day-number { color:var(--button-text); background:var(--primary); }
+.calendar-day-heading { min-width:0;display:flex;align-items:center;justify-content:space-between;gap:4px; }
+.day-number { width:24px;height:24px;flex:0 0 24px;display:grid;place-items:center;border-radius:50%;font-size:11px;font-weight:800; }
+.calendar-label-indicator { max-width:calc(100% - 28px);display:flex;align-items:center;gap:3px;padding:2px 4px;border-radius:999px;font-size:9px;line-height:1; }
+.calendar-label-indicator > span { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.label-highly-productive { color:#23663A;background:#E1F2E5; }
+.label-productive { color:#397D4D;background:#E9F3E5; }
+.label-average { color:#8A6500;background:#F9F0D8; }
+.label-less-productive { color:#95501F;background:#F8E8D6; }
+.label-not-productive { color:#A13D38;background:#F8E0DC; }
+.label-rest-day { color:var(--secondary-text);background:var(--hover); }
+.calendar-tasks { display:grid;align-content:start;gap:3px;min-width:0;margin-top:3px; }
+.calendar-task-name { min-width:0;display:grid;grid-template-columns:5px minmax(0,1fr);align-items:center;gap:4px;line-height:1.15; }
+.calendar-task-name > i { width:5px;height:5px;border-radius:50%;background:var(--task-domain-color); }
+.calendar-task-name > span { display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;font-weight:650; }
+.calendar-more { overflow:hidden;color:var(--primary);text-overflow:ellipsis;white-space:nowrap;font-size:9px;font-weight:800; }
+.calendar-selected { margin-top:16px; padding:16px; }
+.selected-date-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+.selected-date-header span { color:var(--secondary-text); font-size:11px; }
+.selected-date-header h3 { margin:3px 0 0; font-family:var(--font-heading); font-size:16px; }
+.calendar-productivity { display:grid;gap:6px;margin-bottom:12px;padding:10px 12px;background:var(--hover);border:1px solid var(--border);border-radius:11px; }
+.calendar-productivity > label { color:var(--secondary-text);font-size:10px;font-weight:800; }
+.calendar-label-controls { display:flex;align-items:center;gap:8px; }
+.calendar-label-controls .filter-select { max-width:240px;height:36px;font-size:11px; }
+.calendar-label-controls .secondary-button { min-height:36px;padding:0 10px;font-size:11px; }
+.calendar-label-controls .icon-button { width:36px;height:36px; }
+.calendar-label-controls .icon-button:hover { color:var(--overdue);background:var(--overdue-soft); }
+.calendar-label-display { display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:5px 8px;border-radius:999px;font-size:10px;font-weight:750; }
+.selected-task-list { display:grid; gap:8px; }
+.calendar-task-item { height:46px; display:grid; grid-template-columns:8px 1fr auto; align-items:center; gap:10px; padding:0 12px; color:var(--text); background:var(--hover); border:1px solid var(--border); border-radius:10px; text-align:left; }
+.calendar-task-item i { width:8px; height:8px; border-radius:50%; }
+.calendar-task-item span { font-size:12px; font-weight:750; }
+.calendar-task-item small { color:var(--secondary-text); }

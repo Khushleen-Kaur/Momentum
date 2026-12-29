@@ -1,0 +1,126 @@
+.dashboard-view { display: grid; gap: 20px; }
+
+.welcome-banner {
+  position: relative;
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 28px 32px;
+  background: var(--surface-gradient);
+  border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border));
+  border-radius: var(--radius-card);
+  animation: welcome-in 500ms cubic-bezier(.2,.75,.25,1) both;
+}
+.welcome-copy { position: relative; z-index: 2; }
+.welcome-copy h2 { margin: 0 0 6px; font-family: var(--font-heading); font-size: 26px; letter-spacing: -.7px; }
+.welcome-copy p { margin: 0 0 14px; color: var(--secondary-text); }
+.welcome-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 11px;
+  color: var(--text);
+  background: rgba(255,255,255,.72);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.welcome-streak span { font-size: 16px; animation: flame-pulse 2.4s ease-in-out infinite; }
+.botanical-illustration {
+  position: absolute;
+  right: 28px;
+  bottom: -18px;
+  width: 210px;
+  height: 180px;
+  color: var(--primary);
+  opacity: .85;
+  animation: botanical-float 5s ease-in-out infinite;
+}
+.botanical-illustration svg { width: 100%; height: 100%; }
+.floating-leaf {
+  position: absolute;
+  width: 8px;
+  height: 14px;
+  border-radius: 8px 1px 8px 1px;
+  background: var(--sage);
+  opacity: .5;
+  animation: leaf-drift 7s ease-in-out infinite;
+}
+.floating-leaf.one { right: 210px; top: 22px; transform: rotate(30deg); }
+.floating-leaf.two { right: 62px; top: 38px; width: 6px; height: 10px; animation-delay: -2s; }
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.stat-card {
+  position: relative;
+  min-height: 82px;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  animation: card-in 420ms ease both;
+}
+.stat-card:nth-child(2) { animation-delay: 40ms; }
+.stat-card:nth-child(3) { animation-delay: 80ms; }
+.stat-card:nth-child(4) { animation-delay: 120ms; }
+.stat-card:hover { transform: translateY(-3px); border-color: var(--sage); box-shadow: var(--shadow-hover); }
+.stat-icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; }
+.stat-icon svg { width: 18px; height: 18px; }
+.stat-card.todo .stat-icon { color: var(--medium); background: var(--medium-soft); }
+.stat-card.completed .stat-icon { color: var(--completed); background: var(--completed-soft); }
+.stat-card.upcoming .stat-icon { color: var(--upcoming); background: var(--upcoming-soft); }
+.stat-card.overdue .stat-icon { color: var(--overdue); background: var(--overdue-soft); }
+.stat-card strong { display: block; font-family: var(--font-heading); font-size: 22px; line-height: 1; }
+.stat-card span { display: block; margin-top: 4px; color: var(--secondary-text); font-size: 11px; font-weight: 700; }
+
+.dashboard-main-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.progress-track { height: 8px; overflow: hidden; background: var(--hover); border-radius: 999px; }
+.progress-track span { display: block; height: 100%; background: var(--primary); border-radius: 999px; transition: width 650ms cubic-bezier(.2,.75,.25,1); }
+
+.task-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+.board-column {
+  min-height: 280px;
+  padding: 14px;
+  background: var(--hover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+.board-column.completed-column { background: var(--light-sage); }
+.board-column.upcoming-column { background: color-mix(in srgb, var(--upcoming-soft) 46%, var(--card)); }
+.board-column-header { display: flex; align-items: center; min-height: 38px; padding: 0 4px 10px; }
+.board-column-header h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-family: var(--font-heading); font-size: 14px; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--group-indicator, var(--medium)); }
+.completed-column .status-dot { background: var(--completed); }
+.upcoming-column .status-dot { background: var(--upcoming); }
+.board-count {
+  min-width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  color: var(--secondary-text);
+  background: color-mix(in srgb, var(--card) 76%, transparent);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.board-list { display: grid; gap: 10px; }
+
+@keyframes welcome-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes card-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes botanical-float { 50% { transform: translateY(-5px) rotate(.5deg); } }
+@keyframes leaf-drift { 50% { transform: translate(4px, 8px) rotate(20deg); } }
