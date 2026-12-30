@@ -24,7 +24,8 @@ window.MomentumStorage = (() => {
         startOfWeek: "monday",
         defaultPriority: "Medium",
         defaultDomainId: "personal",
-        sidebarCollapsed: false
+        sidebarCollapsed: false,
+        showCompletedTasks: true
       },
       calendarLabels: {},
       activity: {},
@@ -70,6 +71,8 @@ window.MomentumStorage = (() => {
       : {};
     const settings = { ...base.settings, ...(raw.settings && typeof raw.settings === "object" ? raw.settings : {}) };
     if (!["peach", "ocean", "lavender", "rose"].includes(settings.colorTheme)) settings.colorTheme = "peach";
+    if (!["light", "dark", "system"].includes(settings.theme)) settings.theme = "system";
+    settings.showCompletedTasks = settings.showCompletedTasks !== false;
     return {
       version: 1,
       tasks,

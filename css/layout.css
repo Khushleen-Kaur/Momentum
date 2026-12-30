@@ -156,14 +156,15 @@ body.sidebar-collapsed .sidebar { width: var(--sidebar-collapsed); }
 body.sidebar-collapsed .main-shell { margin-left: var(--sidebar-collapsed); }
 body.sidebar-collapsed .brand-name,
 body.sidebar-collapsed .nav-label,
-body.sidebar-collapsed .nav-item span,
 body.sidebar-collapsed .sidebar-streak span,
 body.sidebar-collapsed .sidebar-streak strong { opacity: 0; visibility: hidden; }
+body.sidebar-collapsed .nav-item span { display: none; }
 body.sidebar-collapsed .sidebar-top { justify-content: center; padding: 0; }
 body.sidebar-collapsed .brand { justify-content: center; }
 body.sidebar-collapsed .sidebar-collapse { position: absolute; right: 8px; top: 60px; width: 28px; height: 28px; background: var(--sidebar); border: 1px solid rgba(255,255,255,.12); }
 body.sidebar-collapsed .sidebar-collapse svg { transform: rotate(180deg); }
 body.sidebar-collapsed .nav-item { justify-content: center; padding: 0; }
+body.sidebar-collapsed .nav-item svg { margin: 0; }
 body.sidebar-collapsed .nav-item::after {
   content: attr(data-tooltip);
   position: absolute;
@@ -179,7 +180,8 @@ body.sidebar-collapsed .nav-item::after {
   transform: translateX(-4px);
   transition: var(--transition);
 }
-body.sidebar-collapsed .nav-item:hover::after { opacity: 1; visibility: visible; transform: translateX(0); }
+body.sidebar-collapsed .nav-item:hover::after,
+body.sidebar-collapsed .nav-item:focus-visible::after { opacity: 1; visibility: visible; transform: translateX(0); }
 body.sidebar-collapsed .sidebar-streak { display: grid; place-items: center; height: 48px; margin-inline: 12px; padding: 0; }
 body.sidebar-collapsed .streak-mini { justify-content: center; }
 body.sidebar-collapsed .streak-mini-icon { margin: 0; }

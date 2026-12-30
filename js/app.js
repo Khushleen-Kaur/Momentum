@@ -17,7 +17,7 @@ window.MomentumApp = (() => {
     });
     document.getElementById("menuButton").addEventListener("click",()=>document.body.classList.add("mobile-nav-open"));
     document.getElementById("sidebarBackdrop").addEventListener("click",()=>document.body.classList.remove("mobile-nav-open"));
-    document.querySelectorAll("[data-theme-toggle],#themeToggle").forEach(button=>button.addEventListener("click",toggleTheme));
+    document.querySelectorAll("[data-theme-toggle]").forEach(button=>button.addEventListener("click",toggleTheme));
     document.addEventListener("keydown",event=>{
       if(["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName))return;
       if(event.key.toLowerCase()==="n"){event.preventDefault();MomentumTasks.openTaskModal();}

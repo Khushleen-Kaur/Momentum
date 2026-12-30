@@ -216,6 +216,12 @@
 [data-theme="dark"] .calendar-label-display.label-not-productive { color:#F3A09A;background:#512F2E; }
 [data-theme="dark"] .calendar-label-indicator.label-rest-day,
 [data-theme="dark"] .calendar-label-display.label-rest-day { color:var(--secondary-text);background:var(--hover); }
+[data-theme="dark"] .calendar-day.labelled-highly-productive { color:#C2E8C8;background:#2C4332; }
+[data-theme="dark"] .calendar-day.labelled-productive { color:#C8E2B9;background:#344331; }
+[data-theme="dark"] .calendar-day.labelled-average { color:#F3D889;background:#4A3F2B; }
+[data-theme="dark"] .calendar-day.labelled-less-productive { color:#F0BD8D;background:#4A3529; }
+[data-theme="dark"] .calendar-day.labelled-not-productive { color:#F2A7A0;background:#492C2C; }
+[data-theme="dark"] .calendar-day.labelled-rest-day { color:#C0D0D9;background:#34414A; }
 
 .donut-chart circle:not(.donut-base):nth-of-type(2) { stroke: var(--chart-1) !important; }
 .donut-chart circle:not(.donut-base):nth-of-type(3) { stroke: var(--chart-2) !important; }

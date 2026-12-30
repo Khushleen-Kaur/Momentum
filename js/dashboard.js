@@ -13,6 +13,7 @@ window.MomentumDashboard = (() => {
     const data = MomentumState.getData();
     const today = MomentumUtils.localDate();
     const sections = getSections();
+    const showCompleted = data.settings.showCompletedTasks !== false;
     const overdue = sections.todo.filter(task => task.deadline && task.deadline < today).length;
     const streak = MomentumTasks.currentStreak();
     document.getElementById("viewContainer").innerHTML = `
@@ -35,18 +36,24 @@ window.MomentumDashboard = (() => {
 
         <div class="overview-grid">
           ${overviewCard("todo", "To Do", sections.todo.length, "todo", `<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg>`)}
-          ${overviewCard("completed", "Completed", sections.completed.length, "completed", `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16.5 9"/></svg>`)}
           ${overviewCard("upcoming", "Upcoming", sections.upcoming.length, "upcoming", `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`)}
+          ${showCompleted ? overviewCard("completed", "Completed", sections.completed.length, "completed", `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16.5 9"/></svg>`) : ""}
           ${overviewCard("overdue", "Overdue", overdue, "todo", `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 17h.01"/></svg>`)}
         </div>
 
+        <label class="dashboard-completed-toggle"><input id="showCompletedTasks" type="checkbox" ${showCompleted ? "checked" : ""}><span>Show completed tasks</span></label>
         <section class="task-board">
           ${boardColumn("todo", "To Do", sections.todo)}
-          ${boardColumn("completed", "Completed", sections.completed)}
           ${boardColumn("upcoming", "Upcoming", sections.upcoming)}
+          ${showCompleted ? boardColumn("completed", "Completed", sections.completed) : ""}
         </section>
       </div>`;
 
+    document.getElementById("showCompletedTasks").addEventListener("change", event => {
+      data.settings.showCompletedTasks = event.target.checked;
+      MomentumState.save();
+      render();
+    });
     document.querySelectorAll(".stat-card").forEach(card => {
       card.addEventListener("click", () => {
         MomentumState.setFilters({ status: card.dataset.filter });

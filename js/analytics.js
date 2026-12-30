@@ -22,7 +22,6 @@ window.MomentumAnalytics = (() => {
   }
 
   function render() {
-    const data = MomentumState.getData();
     document.getElementById("viewContainer").innerHTML = `
       <div class="analytics-view">
         <div class="analytics-toolbar">
@@ -50,8 +49,6 @@ window.MomentumAnalytics = (() => {
     const rate = total ? Math.round(completed/total*100) : 0;
     const streak = MomentumTasks.currentStreak();
     const longest = MomentumTasks.longestStreak();
-    const overdueHigh = data.tasks.filter(task => !task.completed && task.priority === "High" && task.deadline && task.deadline < MomentumUtils.localDate()).length;
-
     document.getElementById("analyticsContent").innerHTML = `
       <div class="analytics-stats">
         ${stat("Total tasks", total)}
@@ -66,7 +63,6 @@ window.MomentumAnalytics = (() => {
         <section class="analytics-card card"><div class="analytics-card-header"><h2>Domain distribution</h2></div><div id="domainChart"></div></section>
         <section class="analytics-card card"><div class="analytics-card-header"><h2>Priority distribution</h2></div><div id="priorityChart" class="priority-chart"></div></section>
         <section class="analytics-card card"><div class="analytics-card-header"><h2>Completion trend</h2></div><div id="trendChart"></div></section>
-        <section class="analytics-card insights-card card"><div class="analytics-card-header"><h2>Productivity insights</h2></div><div id="insights">${renderInsights(overdueHigh, streak)}</div></section>
       </div>`;
 
     const start = MomentumUtils.startOfWeek(new Date(), data.settings.startOfWeek === "monday");
@@ -109,19 +105,6 @@ window.MomentumAnalytics = (() => {
 
   function stat(label, value) {
     return `<article class="analytics-stat card"><strong>${MomentumUtils.escape(String(value))}</strong><span>${MomentumUtils.escape(label)}</span></article>`;
-  }
-
-  function renderInsights(overdueHigh, streak) {
-    const data = MomentumState.getData();
-    const counts = data.domains.map(domain => ({ domain, count: data.tasks.filter(task => task.completed && task.domainId === domain.id).length }));
-    const top = counts.sort((a,b)=>b.count-a.count)[0];
-    const insights=[];
-    if (top && top.count > 0) insights.push(`Your most productive domain is ${top.domain.name}.`);
-    if (overdueHigh) insights.push(`You have ${overdueHigh} overdue high-priority task${overdueHigh===1?"":"s"}.`);
-    if (streak) insights.push(`Your current streak is ${streak} day${streak===1?"":"s"}.`);
-    if (streak === 6) insights.push("You are one day away from a 7-day streak.");
-    if (!insights.length) insights.push("Complete a task to start building your productivity insights.");
-    return `<ul>${insights.map(insight=>`<li>${MomentumUtils.escape(insight)}</li>`).join("")}</ul>`;
   }
 
   return { render };

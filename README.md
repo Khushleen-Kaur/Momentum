@@ -7,8 +7,9 @@ Momentum is a responsive personal productivity dashboard built with HTML5, CSS3,
 - Dashboard with live task and streak summaries
 - Full task CRUD, deadlines, priorities, subtasks, and LocalStorage persistence
 - All Tasks search, filters, grouping, sorting, and view modes
-- Analytics, calendar, streak heatmap, achievements, and domain management
-- Light, dark, and system themes
+- Analytics, calendar productivity labels, streak heatmap, achievements, and domain management
+- Independent Light, Dark, or System appearance mode and selectable color palettes
+- Dashboard control for showing or hiding completed tasks
 - JSON import/export
 - Accessible dialogs, keyboard shortcuts, notifications, and reduced-motion support
 - No external dependencies or build step

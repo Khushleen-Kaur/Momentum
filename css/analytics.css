@@ -12,8 +12,6 @@
 .analytics-card { min-height:280px; padding:18px; }
 .analytics-card-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
 .analytics-card-header h2 { margin:0; font-family:var(--font-heading); font-size:14px; }
-.insights-card { grid-column:1/-1; min-height:150px; }
-.insights-card ul { display:grid; gap:8px; margin:0; padding-left:18px; color:var(--secondary-text); font-size:13px; }
 .bar-chart { height:220px; display:flex; align-items:flex-end; gap:8px; padding:8px 4px 0; border-bottom:1px solid var(--border); }
 .bar-column { flex:1; height:100%; display:grid; grid-template-rows:18px 1fr 24px; justify-items:center; }
 .bar-value { color:var(--secondary-text); font-size:10px; }

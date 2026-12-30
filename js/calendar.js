@@ -60,7 +60,7 @@ window.MomentumCalendar = (() => {
       const tasks=MomentumState.getData().tasks.filter(task=>task.deadline===key);
       const dailyLabel=productivityLabels.find(label=>label.id===MomentumState.getData().calendarLabels?.[key]);
       const today=key===MomentumUtils.localDate();
-      html+=`<button class="calendar-day ${currentMonth?"":"outside"} ${today?"today":""} ${selectedDate===key?"selected":""}" type="button" data-date="${key}" aria-label="${MomentumUtils.formatDate(key,{month:"long",day:"numeric",year:"numeric"})}${tasks.length?`, ${tasks.length} tasks`:""}">
+      html+=`<button class="calendar-day ${currentMonth?"":"outside"} ${dailyLabel?`labelled-${dailyLabel.id}`:""} ${today?"today":""} ${selectedDate===key?"selected":""}" type="button" data-date="${key}" aria-label="${MomentumUtils.formatDate(key,{month:"long",day:"numeric",year:"numeric"})}${tasks.length?`, ${tasks.length} tasks`:""}">
         <span class="calendar-day-heading">
           <span class="day-number">${cellDate.getDate()}</span>
           ${dailyLabel?`<span class="calendar-label-indicator label-${dailyLabel.id}" title="${dailyLabel.emoji} ${dailyLabel.name}">${dailyLabel.emoji}<span>${MomentumUtils.escape(dailyLabel.name)}</span></span>`:""}

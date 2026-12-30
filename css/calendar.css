@@ -9,7 +9,13 @@
 .calendar-day:nth-child(7n) { border-right:0; }
 .calendar-day:hover { background:var(--hover); }
 .calendar-day.selected { box-shadow:inset 0 0 0 2px var(--primary); }
-.calendar-day.outside { color:var(--secondary-text); background:color-mix(in srgb,var(--card) 72%,var(--background)); opacity:.62; }
+.calendar-day.outside { color:var(--secondary-text); background:color-mix(in srgb,var(--card) 72%,var(--background)); }
+.calendar-day.labelled-highly-productive { color:#285C35;background:#E5F3E7; }
+.calendar-day.labelled-productive { color:#37623B;background:#EAF3E2; }
+.calendar-day.labelled-average { color:#765900;background:#FBF1D8; }
+.calendar-day.labelled-less-productive { color:#78451F;background:#F9E8D8; }
+.calendar-day.labelled-not-productive { color:#803B37;background:#F8E2DF; }
+.calendar-day.labelled-rest-day { color:#465B68;background:#E8EEF1; }
 .calendar-day.today .day-number { color:var(--button-text); background:var(--primary); }
 .calendar-day-heading { min-width:0;display:flex;align-items:center;justify-content:space-between;gap:4px; }
 .day-number { width:24px;height:24px;flex:0 0 24px;display:grid;place-items:center;border-radius:50%;font-size:11px;font-weight:800; }
